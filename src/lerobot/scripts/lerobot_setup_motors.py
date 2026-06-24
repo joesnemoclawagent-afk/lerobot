@@ -61,6 +61,8 @@ COMPATIBLE_DEVICES = [
     "so100_leader",
     "so101_follower",
     "so101_leader",
+    "ea100_follower",
+    "ea100_leader",
     "lekiwi",
 ]
 

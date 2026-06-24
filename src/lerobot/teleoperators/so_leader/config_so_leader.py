@@ -37,5 +37,11 @@ class SOLeaderTeleopConfig(TeleoperatorConfig, SOLeaderConfig):
     pass
 
 
+@TeleoperatorConfig.register_subclass("ea100_leader")
+@dataclass
+class EA100LeaderConfig(TeleoperatorConfig, SOLeaderConfig):
+    pass
+
+
 SO100LeaderConfig = SOLeaderTeleopConfig
 SO101LeaderConfig = SOLeaderTeleopConfig

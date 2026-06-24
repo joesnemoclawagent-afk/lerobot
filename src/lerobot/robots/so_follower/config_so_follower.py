@@ -49,5 +49,11 @@ class SOFollowerRobotConfig(RobotConfig, SOFollowerConfig):
     pass
 
 
+@RobotConfig.register_subclass("ea100_follower")
+@dataclass
+class EA100FollowerConfig(RobotConfig, SOFollowerConfig):
+    pass
+
+
 SO100FollowerConfig = SOFollowerRobotConfig
 SO101FollowerConfig = SOFollowerRobotConfig

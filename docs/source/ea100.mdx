@@ -1,0 +1,92 @@
+# EA100
+
+EA100 is a 7-DOF variant of the SO-101 arm. It follows the same setup, calibration, teleoperation,
+recording, and training workflows as SO-101, with one additional shoulder-roll motor inserted between
+`shoulder_pan` and `shoulder_lift`.
+
+For assembly, camera, calibration, recording, and training workflows, follow the [SO-101 guide](./so101) and
+use the EA100 robot and teleoperator types shown below.
+
+## Motor order
+
+EA100 uses the same Feetech STS3215 motor setup flow as SO-101. The only difference is the extra
+`shoulder_roll` motor, which is assigned ID 2. Motors after it are shifted up by one ID.
+
+| Motor name | ID |
+|---|---:|
+| `shoulder_pan` | 1 |
+| `shoulder_roll` | 2 |
+| `shoulder_lift` | 3 |
+| `elbow_flex` | 4 |
+| `wrist_flex` | 5 |
+| `wrist_roll` | 6 |
+| `gripper` | 7 |
+
+## Configure the motors
+
+Follower arm:
+
+```bash
+lerobot-setup-motors \
+    --robot.type=ea100_follower \
+    --robot.port=/dev/ttyACM0
+```
+
+Leader arm:
+
+```bash
+lerobot-setup-motors \
+    --teleop.type=ea100_leader \
+    --teleop.port=/dev/ttyACM1
+```
+
+## Calibrate
+
+Follower arm:
+
+```bash
+lerobot-calibrate \
+    --robot.type=ea100_follower \
+    --robot.port=/dev/ttyACM0 \
+    --robot.id=my_ea100_follower
+```
+
+Leader arm:
+
+```bash
+lerobot-calibrate \
+    --teleop.type=ea100_leader \
+    --teleop.port=/dev/ttyACM1 \
+    --teleop.id=my_ea100_leader
+```
+
+## Teleoperate
+
+```bash
+lerobot-teleoperate \
+    --robot.type=ea100_follower \
+    --robot.port=/dev/ttyACM0 \
+    --robot.id=my_ea100_follower \
+    --teleop.type=ea100_leader \
+    --teleop.port=/dev/ttyACM1 \
+    --teleop.id=my_ea100_leader
+```
+
+## Python API
+
+```python
+from lerobot.robots.so_follower import EA100Follower, EA100FollowerConfig
+from lerobot.teleoperators.so_leader import EA100Leader, EA100LeaderConfig
+
+robot_config = EA100FollowerConfig(
+    port="/dev/ttyACM0",
+    id="my_ea100_follower",
+)
+teleop_config = EA100LeaderConfig(
+    port="/dev/ttyACM1",
+    id="my_ea100_leader",
+)
+
+robot = EA100Follower(robot_config)
+teleop = EA100Leader(teleop_config)
+```

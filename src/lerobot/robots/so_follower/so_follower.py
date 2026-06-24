@@ -34,6 +34,47 @@ from .config_so_follower import SOFollowerRobotConfig
 logger = logging.getLogger(__name__)
 
 
+SO_FOLLOWER_MOTORS = {
+    "so100_follower": (
+        ("shoulder_pan", 1),
+        ("shoulder_lift", 2),
+        ("elbow_flex", 3),
+        ("wrist_flex", 4),
+        ("wrist_roll", 5),
+        ("gripper", 6),
+    ),
+    "so101_follower": (
+        ("shoulder_pan", 1),
+        ("shoulder_lift", 2),
+        ("elbow_flex", 3),
+        ("wrist_flex", 4),
+        ("wrist_roll", 5),
+        ("gripper", 6),
+    ),
+    "ea100_follower": (
+        ("shoulder_pan", 1),
+        ("shoulder_roll", 2),
+        ("shoulder_lift", 3),
+        ("elbow_flex", 4),
+        ("wrist_flex", 5),
+        ("wrist_roll", 6),
+        ("gripper", 7),
+    ),
+}
+
+
+def make_so_motors(robot_type: str, norm_mode_body: MotorNormMode) -> dict[str, Motor]:
+    motor_specs = SO_FOLLOWER_MOTORS.get(robot_type, SO_FOLLOWER_MOTORS["so101_follower"])
+    return {
+        name: Motor(
+            motor_id,
+            "sts3215",
+            MotorNormMode.RANGE_0_100 if name == "gripper" else norm_mode_body,
+        )
+        for name, motor_id in motor_specs
+    }
+
+
 class SOFollower(Robot):
     """
     Generic SO follower base implementing common functionality for SO-100/101/10X.
@@ -50,14 +91,7 @@ class SOFollower(Robot):
         norm_mode_body = MotorNormMode.DEGREES if config.use_degrees else MotorNormMode.RANGE_M100_100
         self.bus = FeetechMotorsBus(
             port=self.config.port,
-            motors={
-                "shoulder_pan": Motor(1, "sts3215", norm_mode_body),
-                "shoulder_lift": Motor(2, "sts3215", norm_mode_body),
-                "elbow_flex": Motor(3, "sts3215", norm_mode_body),
-                "wrist_flex": Motor(4, "sts3215", norm_mode_body),
-                "wrist_roll": Motor(5, "sts3215", norm_mode_body),
-                "gripper": Motor(6, "sts3215", MotorNormMode.RANGE_0_100),
-            },
+            motors=make_so_motors(config.type, norm_mode_body),
             calibration=self.calibration,
         )
         self.cameras = make_cameras_from_configs(config.cameras)
@@ -231,3 +265,4 @@ class SOFollower(Robot):
 
 SO100Follower = SOFollower
 SO101Follower = SOFollower
+EA100Follower = SOFollower
