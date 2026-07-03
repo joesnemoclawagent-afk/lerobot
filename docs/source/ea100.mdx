@@ -1,22 +1,22 @@
 # EA100
 
 EA100 is a 7-DOF variant of the SO-101 arm. It follows the same setup, calibration, teleoperation,
-recording, and training workflows as SO-101, with one additional shoulder-roll motor inserted between
-`shoulder_pan` and `shoulder_lift`.
+recording, and training workflows as SO-101, with one additional shoulder-roll motor after
+`shoulder_lift`, matching the first three Open Arms Mini joints: pan, lift, roll.
 
 For assembly, camera, calibration, recording, and training workflows, follow the [SO-101 guide](./so101) and
 use the EA100 robot and teleoperator types shown below.
 
 ## Motor order
 
-EA100 uses the same Feetech STS3215 motor setup flow as SO-101. The only difference is the extra
-`shoulder_roll` motor, which is assigned ID 2. Motors after it are shifted up by one ID.
+EA100 uses the same Feetech STS3215 motor setup flow as SO-101, with the first three shoulder
+joints matching Open Arms Mini: `shoulder_pan` ID 1, `shoulder_lift` ID 2, and `shoulder_roll` ID 3.
 
 | Motor name | ID |
 |---|---:|
 | `shoulder_pan` | 1 |
-| `shoulder_roll` | 2 |
-| `shoulder_lift` | 3 |
+| `shoulder_lift` | 2 |
+| `shoulder_roll` | 3 |
 | `elbow_flex` | 4 |
 | `wrist_flex` | 5 |
 | `wrist_roll` | 6 |

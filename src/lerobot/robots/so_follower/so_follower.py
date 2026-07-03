@@ -53,8 +53,8 @@ SO_FOLLOWER_MOTORS = {
     ),
     "ea100_follower": (
         ("shoulder_pan", 1),
-        ("shoulder_roll", 2),
-        ("shoulder_lift", 3),
+        ("shoulder_lift", 2),
+        ("shoulder_roll", 3),
         ("elbow_flex", 4),
         ("wrist_flex", 5),
         ("wrist_roll", 6),

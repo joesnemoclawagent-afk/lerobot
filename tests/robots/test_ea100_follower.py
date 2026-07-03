@@ -23,8 +23,8 @@ from lerobot.teleoperators.so_leader import EA100Leader, EA100LeaderConfig
 
 EA100_MOTOR_IDS = {
     "shoulder_pan": 1,
-    "shoulder_roll": 2,
-    "shoulder_lift": 3,
+    "shoulder_lift": 2,
+    "shoulder_roll": 3,
     "elbow_flex": 4,
     "wrist_flex": 5,
     "wrist_roll": 6,
@@ -39,7 +39,7 @@ def _bus_side_effect(*_args, **kwargs):
     return bus
 
 
-def test_ea100_follower_motor_map_inserts_shoulder_roll_between_pan_and_lift():
+def test_ea100_follower_motor_map_matches_open_arms_mini_first_three_joints():
     with patch("lerobot.robots.so_follower.so_follower.FeetechMotorsBus", side_effect=_bus_side_effect):
         robot = EA100Follower(EA100FollowerConfig(port="/dev/null"))
 
