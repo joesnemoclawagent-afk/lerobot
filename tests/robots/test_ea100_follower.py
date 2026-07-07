@@ -17,18 +17,19 @@
 from unittest.mock import MagicMock, patch
 
 from lerobot.robots import make_robot_from_config
-from lerobot.robots.so_follower import EA100Follower, EA100FollowerConfig
+from lerobot.robots.so_follower import EA100Follower, EA100FollowerConfig, EV101Follower, EV101FollowerConfig
 from lerobot.teleoperators import make_teleoperator_from_config
-from lerobot.teleoperators.so_leader import EA100Leader, EA100LeaderConfig
+from lerobot.teleoperators.so_leader import EA100Leader, EA100LeaderConfig, EV101Leader, EV101LeaderConfig
 
-EA100_MOTOR_IDS = {
+EV101_MOTOR_IDS = {
     "shoulder_pan": 1,
     "shoulder_lift": 2,
     "shoulder_roll": 3,
     "elbow_flex": 4,
-    "wrist_flex": 5,
-    "wrist_roll": 6,
-    "gripper": 7,
+    "forearm_roll": 5,
+    "wrist_flex": 6,
+    "wrist_roll": 7,
+    "gripper": 8,
 }
 
 
@@ -39,23 +40,35 @@ def _bus_side_effect(*_args, **kwargs):
     return bus
 
 
-def test_ea100_follower_motor_map_matches_open_arms_mini_first_three_joints():
+def test_ev101_follower_motor_map_matches_openarm_mini_eight_dof():
     with patch("lerobot.robots.so_follower.so_follower.FeetechMotorsBus", side_effect=_bus_side_effect):
-        robot = EA100Follower(EA100FollowerConfig(port="/dev/null"))
+        robot = EV101Follower(EV101FollowerConfig(port="/dev/null"))
 
-    assert list(robot.bus.motors) == list(EA100_MOTOR_IDS)
-    assert {name: motor.id for name, motor in robot.bus.motors.items()} == EA100_MOTOR_IDS
+    assert list(robot.bus.motors) == list(EV101_MOTOR_IDS)
+    assert {name: motor.id for name, motor in robot.bus.motors.items()} == EV101_MOTOR_IDS
 
 
-def test_ea100_leader_motor_map_matches_follower():
+def test_ev101_leader_motor_map_matches_follower():
     with patch("lerobot.teleoperators.so_leader.so_leader.FeetechMotorsBus", side_effect=_bus_side_effect):
-        leader = EA100Leader(EA100LeaderConfig(port="/dev/null"))
+        leader = EV101Leader(EV101LeaderConfig(port="/dev/null"))
 
-    assert list(leader.bus.motors) == list(EA100_MOTOR_IDS)
-    assert {name: motor.id for name, motor in leader.bus.motors.items()} == EA100_MOTOR_IDS
+    assert list(leader.bus.motors) == list(EV101_MOTOR_IDS)
+    assert {name: motor.id for name, motor in leader.bus.motors.items()} == EV101_MOTOR_IDS
 
 
-def test_ea100_configs_are_registered_for_factory_creation():
+def test_ev101_configs_are_registered_for_factory_creation():
+    with (
+        patch("lerobot.robots.so_follower.so_follower.FeetechMotorsBus", side_effect=_bus_side_effect),
+        patch("lerobot.teleoperators.so_leader.so_leader.FeetechMotorsBus", side_effect=_bus_side_effect),
+    ):
+        robot = make_robot_from_config(EV101FollowerConfig(port="/dev/null"))
+        leader = make_teleoperator_from_config(EV101LeaderConfig(port="/dev/null"))
+
+    assert isinstance(robot, EV101Follower)
+    assert isinstance(leader, EV101Leader)
+
+
+def test_ea100_aliases_remain_backward_compatible():
     with (
         patch("lerobot.robots.so_follower.so_follower.FeetechMotorsBus", side_effect=_bus_side_effect),
         patch("lerobot.teleoperators.so_leader.so_leader.FeetechMotorsBus", side_effect=_bus_side_effect),
@@ -65,3 +78,5 @@ def test_ea100_configs_are_registered_for_factory_creation():
 
     assert isinstance(robot, EA100Follower)
     assert isinstance(leader, EA100Leader)
+    assert {name: motor.id for name, motor in robot.bus.motors.items()} == EV101_MOTOR_IDS
+    assert {name: motor.id for name, motor in leader.bus.motors.items()} == EV101_MOTOR_IDS

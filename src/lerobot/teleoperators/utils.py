@@ -55,10 +55,10 @@ def make_teleoperator_from_config(config: TeleoperatorConfig) -> "Teleoperator":
         from .so_leader import SO101Leader
 
         return SO101Leader(config)
-    elif config.type == "ea100_leader":
-        from .so_leader import EA100Leader
+    elif config.type in {"ev101_leader", "ea100_leader"}:
+        from .so_leader import EV101Leader
 
-        return EA100Leader(config)
+        return EV101Leader(config)
     elif config.type == "mock_teleop":
         from tests.mocks.mock_teleop import MockTeleop
 

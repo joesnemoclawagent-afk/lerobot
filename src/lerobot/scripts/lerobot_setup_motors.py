@@ -61,8 +61,10 @@ COMPATIBLE_DEVICES = [
     "so100_leader",
     "so101_follower",
     "so101_leader",
-    "ea100_follower",
-    "ea100_leader",
+    "ev101_follower",
+    "ev101_leader",
+    "ea100_follower",  # Backward-compatible pre-rename alias.
+    "ea100_leader",  # Backward-compatible pre-rename alias.
     "lekiwi",
 ]
 

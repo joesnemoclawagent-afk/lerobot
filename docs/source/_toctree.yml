@@ -127,8 +127,10 @@
 - sections:
   - local: so101
     title: SO-101
+  - local: ev101
+    title: EV-101
   - local: ea100
-    title: EA100
+    title: EA100 compatibility alias
   - local: so100
     title: SO-100
   - local: koch

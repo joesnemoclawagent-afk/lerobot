@@ -40,10 +40,10 @@ def make_robot_from_config(config: RobotConfig) -> Robot:
         from .so_follower import SO101Follower
 
         return SO101Follower(config)
-    elif config.type == "ea100_follower":
-        from .so_follower import EA100Follower
+    elif config.type in {"ev101_follower", "ea100_follower"}:
+        from .so_follower import EV101Follower
 
-        return EA100Follower(config)
+        return EV101Follower(config)
     elif config.type == "lekiwi":
         from .lekiwi import LeKiwi
 

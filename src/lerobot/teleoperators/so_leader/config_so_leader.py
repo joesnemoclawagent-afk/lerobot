@@ -37,11 +37,13 @@ class SOLeaderTeleopConfig(TeleoperatorConfig, SOLeaderConfig):
     pass
 
 
-@TeleoperatorConfig.register_subclass("ea100_leader")
+@TeleoperatorConfig.register_subclass("ev101_leader")
+@TeleoperatorConfig.register_subclass("ea100_leader")  # Backward-compatible pre-rename alias.
 @dataclass
-class EA100LeaderConfig(TeleoperatorConfig, SOLeaderConfig):
+class EV101LeaderConfig(TeleoperatorConfig, SOLeaderConfig):
     pass
 
 
 SO100LeaderConfig = SOLeaderTeleopConfig
 SO101LeaderConfig = SOLeaderTeleopConfig
+EA100LeaderConfig = EV101LeaderConfig

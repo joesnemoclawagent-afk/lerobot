@@ -16,16 +16,19 @@
 
 from .config_so_leader import (
     EA100LeaderConfig,
+    EV101LeaderConfig,
     SO100LeaderConfig,
     SO101LeaderConfig,
     SOLeaderConfig,
     SOLeaderTeleopConfig,
 )
-from .so_leader import EA100Leader, SO100Leader, SO101Leader, SOLeader
+from .so_leader import EA100Leader, EV101Leader, SO100Leader, SO101Leader, SOLeader
 
 __all__ = [
     "EA100Leader",
     "EA100LeaderConfig",
+    "EV101Leader",
+    "EV101LeaderConfig",
     "SO100Leader",
     "SO100LeaderConfig",
     "SO101Leader",

@@ -16,16 +16,19 @@
 
 from .config_so_follower import (
     EA100FollowerConfig,
+    EV101FollowerConfig,
     SO100FollowerConfig,
     SO101FollowerConfig,
     SOFollowerConfig,
     SOFollowerRobotConfig,
 )
-from .so_follower import EA100Follower, SO100Follower, SO101Follower, SOFollower
+from .so_follower import EA100Follower, EV101Follower, SO100Follower, SO101Follower, SOFollower
 
 __all__ = [
     "EA100Follower",
     "EA100FollowerConfig",
+    "EV101Follower",
+    "EV101FollowerConfig",
     "SO100Follower",
     "SO100FollowerConfig",
     "SO101Follower",

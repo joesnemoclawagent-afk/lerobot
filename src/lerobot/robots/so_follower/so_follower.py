@@ -51,14 +51,26 @@ SO_FOLLOWER_MOTORS = {
         ("wrist_roll", 5),
         ("gripper", 6),
     ),
+    "ev101_follower": (
+        ("shoulder_pan", 1),
+        ("shoulder_lift", 2),
+        ("shoulder_roll", 3),
+        ("elbow_flex", 4),
+        ("forearm_roll", 5),
+        ("wrist_flex", 6),
+        ("wrist_roll", 7),
+        ("gripper", 8),
+    ),
+    # Backward-compatible pre-rename type alias. EV-101 is the durable arm name.
     "ea100_follower": (
         ("shoulder_pan", 1),
         ("shoulder_lift", 2),
         ("shoulder_roll", 3),
         ("elbow_flex", 4),
-        ("wrist_flex", 5),
-        ("wrist_roll", 6),
-        ("gripper", 7),
+        ("forearm_roll", 5),
+        ("wrist_flex", 6),
+        ("wrist_roll", 7),
+        ("gripper", 8),
     ),
 }
 
@@ -265,4 +277,5 @@ class SOFollower(Robot):
 
 SO100Follower = SOFollower
 SO101Follower = SOFollower
-EA100Follower = SOFollower
+EV101Follower = SOFollower
+EA100Follower = EV101Follower

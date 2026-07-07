@@ -159,4 +159,5 @@ class SOLeader(Teleoperator):
 
 SO100Leader = SOLeader
 SO101Leader = SOLeader
-EA100Leader = SOLeader
+EV101Leader = SOLeader
+EA100Leader = EV101Leader

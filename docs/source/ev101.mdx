@@ -1,0 +1,90 @@
+# EV-101
+
+EV-101 is an 8-DOF Evolution Droid arm compatible with Open-Arm / OpenArm Mini and based on SO-101 parts. It follows the same setup, calibration, teleoperation,
+recording, and training workflows as SO-101, with the OpenArm Mini joint order: shoulder pan, shoulder lift, shoulder roll, elbow flex, forearm roll, wrist flex, wrist roll, plus gripper.
+
+For assembly, camera, calibration, recording, and training workflows, follow the [SO-101 guide](./so101) and
+use the EV-101 robot and teleoperator types shown below.
+
+## Motor order
+
+EV-101 uses the same Feetech STS3215 motor setup flow as SO-101, with the full 8-servo order matching the OpenArm Mini design: `shoulder_pan` ID 1, `shoulder_lift` ID 2, `shoulder_roll` ID 3, `elbow_flex` ID 4, `forearm_roll` ID 5, `wrist_flex` ID 6, `wrist_roll` ID 7, and `gripper` ID 8.
+
+| Motor name | ID |
+|---|---:|
+| `shoulder_pan` | 1 |
+| `shoulder_lift` | 2 |
+| `shoulder_roll` | 3 |
+| `elbow_flex` | 4 |
+| `wrist_flex` | 5 |
+| `wrist_roll` | 6 |
+| `gripper` | 7 |
+
+## Configure the motors
+
+Follower arm:
+
+```bash
+lerobot-setup-motors \
+    --robot.type=ev101_follower \
+    --robot.port=/dev/ttyACM0
+```
+
+Leader arm:
+
+```bash
+lerobot-setup-motors \
+    --teleop.type=ev101_leader \
+    --teleop.port=/dev/ttyACM1
+```
+
+## Calibrate
+
+Follower arm:
+
+```bash
+lerobot-calibrate \
+    --robot.type=ev101_follower \
+    --robot.port=/dev/ttyACM0 \
+    --robot.id=my_ev101_follower
+```
+
+Leader arm:
+
+```bash
+lerobot-calibrate \
+    --teleop.type=ev101_leader \
+    --teleop.port=/dev/ttyACM1 \
+    --teleop.id=my_ev101_leader
+```
+
+## Teleoperate
+
+```bash
+lerobot-teleoperate \
+    --robot.type=ev101_follower \
+    --robot.port=/dev/ttyACM0 \
+    --robot.id=my_ev101_follower \
+    --teleop.type=ev101_leader \
+    --teleop.port=/dev/ttyACM1 \
+    --teleop.id=my_ev101_leader
+```
+
+## Python API
+
+```python
+from lerobot.robots.so_follower import EV101Follower, EV101FollowerConfig
+from lerobot.teleoperators.so_leader import EV101Leader, EV101LeaderConfig
+
+robot_config = EV101FollowerConfig(
+    port="/dev/ttyACM0",
+    id="my_ev101_follower",
+)
+teleop_config = EV101LeaderConfig(
+    port="/dev/ttyACM1",
+    id="my_ev101_leader",
+)
+
+robot = EV101Follower(robot_config)
+teleop = EV101Leader(teleop_config)
+```

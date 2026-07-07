@@ -49,11 +49,13 @@ class SOFollowerRobotConfig(RobotConfig, SOFollowerConfig):
     pass
 
 
-@RobotConfig.register_subclass("ea100_follower")
+@RobotConfig.register_subclass("ev101_follower")
+@RobotConfig.register_subclass("ea100_follower")  # Backward-compatible pre-rename alias.
 @dataclass
-class EA100FollowerConfig(RobotConfig, SOFollowerConfig):
+class EV101FollowerConfig(RobotConfig, SOFollowerConfig):
     pass
 
 
 SO100FollowerConfig = SOFollowerRobotConfig
 SO101FollowerConfig = SOFollowerRobotConfig
+EA100FollowerConfig = EV101FollowerConfig
